@@ -8,7 +8,7 @@ The goal of this repository is simple: **anyone should be able to get an OdooPLM
 server running for testing with two commands.**
 
 ```bash
-git clone --branch 19.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm && cd odooplm
+git clone --branch 20.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm && cd odooplm
 docker compose up
 ```
 
@@ -25,16 +25,17 @@ major release, matching the branch layout of the
 
 | Branch | Odoo | OdooPLM branch | PostgreSQL | Image tags | Status |
 |---|---|---|---|---|---|
-| [`20.0`](../../tree/20.0) | 20.0 | `20.0` | 17 | `20.0`, `20.0-slim` | preview: modules still being migrated |
-| [`19.0`](../../tree/19.0) | 19.0 | `19.0` | 17 | `19.0`, `19.0-slim`, `latest`, `latest-slim` | current |
+| [`20.0`](../../tree/20.0) | 20.0 | `20.0` | 17 | `20.0`, `20.0-slim`, `latest`, `latest-slim` | current |
+| [`19.0`](../../tree/19.0) | 19.0 | `19.0` | 17 | `19.0`, `19.0-slim` | supported |
 | [`18.0`](../../tree/18.0) | 18.0 | `18.0` | 16 | `18.0`, `18.0-slim` | supported |
 | `main` | — | — | — | — | this page |
 
 Older Odoo releases (10.0 → 17.0) exist in the `odooplm` repository but are **not**
 packaged here — this repository covers Odoo 18.0 and newer.
 
-The `20.0` branch was created from `19.0`. `latest` stays on `19.0` until the
-last OdooPLM modules are migrated to 20.0, then it moves to `20.0`.
+`latest` follows the newest Odoo release: it moved from `19.0` to `20.0` in
+December 2026. A database created with 19.0 does not run on 20.0 without being
+migrated: if you stay on Odoo 19.0, use the `19.0` tags.
 
 ## Images
 
@@ -47,8 +48,8 @@ Every branch publishes the same two variants to **both** registries:
 
 | Variant | Tag | Contains | On disk |
 |---|---|---|---|
-| **full** | `19.0` | Everything, including the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) needed by `plm_automated_convertion` | ~4.4 GB |
-| **slim** | `19.0-slim` | The whole suite except `plm_automated_convertion` — the only module importing those packages | ~2.5 GB |
+| **full** | `20.0` | Everything, including the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) needed by `plm_automated_convertion` | ~4.4 GB |
+| **slim** | `20.0-slim` | The whole suite except `plm_automated_convertion` — the only module importing those packages | ~2.5 GB |
 
 Both variants ship **all community OdooPLM modules** in the addons path; only the
 core `plm` module is installed automatically. Everything else is one click away in
@@ -59,8 +60,8 @@ core `plm` module is installed automatically. Everything else is one click away 
 
 ```bash
 # pick the Odoo version you want
-git clone --branch 19.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm-19
-cd odooplm-19
+git clone --branch 20.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm-20
+cd odooplm-20
 
 cp .env.example .env          # optional: change ports, passwords, db name
 docker compose up -d          # pulls the published image, starts Odoo + PostgreSQL

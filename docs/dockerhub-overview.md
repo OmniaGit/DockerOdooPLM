@@ -17,7 +17,7 @@ docker run -d --name db --network odooplm-net \
 docker run -d --name odooplm --network odooplm-net -p 8069:8069 -p 8072:8072 \
     -e HOST=db -e USER=odoo -e PASSWORD=odoo \
     -v odooplm-data:/var/lib/odoo \
-    mboscolo/odooplm:19.0
+    mboscolo/odooplm:20.0
 ```
 
 Then open <http://localhost:8069>.
@@ -26,7 +26,7 @@ The recommended way is the Compose stack, which ships with sensible defaults,
 persistent volumes and a folder for your own addons:
 
 ```bash
-git clone --branch 19.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm
+git clone --branch 20.0 https://github.com/OmniaGit/DockerOdooPLM.git odooplm
 cd odooplm
 docker compose up
 ```
@@ -38,8 +38,10 @@ Tags follow the **Odoo version numbering**, matching the branches of the
 
 | Tag | Odoo | Variant |
 |---|---|---|
-| `19.0`, `latest` | 19.0 | full |
-| `19.0-slim`, `latest-slim` | 19.0 | slim |
+| `20.0`, `latest` | 20.0 | full |
+| `20.0-slim`, `latest-slim` | 20.0 | slim |
+| `19.0` | 19.0 | full |
+| `19.0-slim` | 19.0 | slim |
 | `18.0` | 18.0 | full |
 | `18.0-slim` | 18.0 | slim |
 
