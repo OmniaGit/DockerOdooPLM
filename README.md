@@ -60,7 +60,7 @@ installed. The two Enterprise-only modules (`plm_pdf_workorder_enterprise`,
 | slim | `18.0-slim` | ~2.3 GB | every PLM module works except `plm_automated_convertion`, which refuses to install on the missing `cadquery` dependency — it is the only module importing those packages |
 
 The `latest` tags always point at the newest Odoo release, so they are published
-from the [`19.0`](../../tree/19.0) branch — pull `18.0` explicitly here.
+from the [`20.0`](../../tree/20.0) branch — pull `18.0` explicitly here.
 
 ```bash
 # use the slim image
