@@ -52,11 +52,9 @@ installed. The two Enterprise-only modules (`plm_pdf_workorder_enterprise`,
 `plm_ent_breakages_helpdesk`) are removed at build time; set
 `--build-arg KEEP_ENTERPRISE_MODULES=1` if you run Odoo Enterprise.
 
-> **Migration in progress.** The `20.0` branch of odooplm does not carry every
-> module yet: `plm_web_3d_sale`, `plm_suspended`, `plm_workflow_custom_action`,
-> `plm_mcp_bot`, `plm_mcp_ecr` and `plm_mcp_odoo_ai` are still marked
-> `installable: False` and are not offered in *Apps*. The `latest` tags stay on
-> [`19.0`](../../tree/19.0) until they are migrated.
+> **OdooPLM 20.0 is released**: the migration from 19.0 is complete and every
+> module is installable. The `latest` tags still point to
+> [`19.0`](../../tree/19.0): use the `20.0` tags for Odoo 20.0.
 
 ### full vs slim
 
@@ -174,8 +172,7 @@ Odoo is published on `127.0.0.1:8069` (and `:8072` for the websocket); TLS and
 the public name are left to your own reverse proxy — see [what it
 needs](deploy/README.md#what-your-reverse-proxy-needs). The proxy has to serve
 **443 over `https`**: that is the port the CAD client connects to, as it does on
-the public 19.0 demo at <https://v19.odooplm.cloud> (database `odooplm`); there is
-no public 20.0 demo yet.
+the public 20.0 demo at <https://v20.odooplm.cloud> (database `v20`).
 
 The reset itself is one script — `make reset` runs it by hand:
 
@@ -236,9 +233,9 @@ distributed separately: <https://sourceforge.net/projects/openerpplm/>.
 | | This stack | Public demo |
 |---|---|---|
 | Protocol | `http` | `https` |
-| Host | `localhost` (or the host running it) | `v19.odooplm.cloud` (19.0) |
+| Host | `localhost` (or the host running it) | `v20.odooplm.cloud` |
 | Port | `8069` | `443` |
-| Database | `odooplm` | `odooplm` |
+| Database | `odooplm` | `v20` |
 | User / password | `admin` / `admin` | `admin` / `admin` |
 
 > Once the stack is behind a TLS reverse proxy, point the client at **443 over
