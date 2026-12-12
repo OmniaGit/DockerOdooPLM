@@ -56,8 +56,8 @@ installed. The two Enterprise-only modules (`plm_pdf_workorder_enterprise`,
 
 | Variant | Tag | On disk | Difference |
 |---|---|---|---|
-| full | `19.0`, `latest` | ~4.4 GB | includes the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) required by `plm_automated_convertion` — STEP → 3MF / STL / PNG batch conversion |
-| slim | `19.0-slim`, `latest-slim` | ~2.5 GB | every PLM module works except `plm_automated_convertion`, which refuses to install on the missing `cadquery` dependency — it is the only module importing those packages |
+| full | `19.0` | ~4.4 GB | includes the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) required by `plm_automated_convertion` — STEP → 3MF / STL / PNG batch conversion |
+| slim | `19.0-slim` | ~2.5 GB | every PLM module works except `plm_automated_convertion`, which refuses to install on the missing `cadquery` dependency — it is the only module importing those packages |
 
 ```bash
 # use the slim image
@@ -168,7 +168,7 @@ Odoo is published on `127.0.0.1:8069` (and `:8072` for the websocket); TLS and
 the public name are left to your own reverse proxy — see [what it
 needs](deploy/README.md#what-your-reverse-proxy-needs). The proxy has to serve
 **443 over `https`**: that is the port the CAD client connects to, as it does on
-the public demo at <https://v19.odooplm.cloud> (database `odooplm`).
+the public demo at <https://v19.odooplm.cloud> (database `v19`).
 
 The reset itself is one script — `make reset` runs it by hand:
 
@@ -231,7 +231,7 @@ distributed separately: <https://sourceforge.net/projects/openerpplm/>.
 | Protocol | `http` | `https` |
 | Host | `localhost` (or the host running it) | `v19.odooplm.cloud` |
 | Port | `8069` | `443` |
-| Database | `odooplm` | `odooplm` |
+| Database | `odooplm` | `v19` |
 | User / password | `admin` / `admin` | `admin` / `admin` |
 
 > Once the stack is behind a TLS reverse proxy, point the client at **443 over

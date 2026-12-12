@@ -15,8 +15,8 @@ on:
 env:
   ODOO_VERSION: "19.0"
   ODOOPLM_REF: "19.0"
-  # this branch packages the newest Odoo release -> it owns the "latest" tags
-  PUSH_LATEST: "true"
+  # the "latest" tags belong to the branch packaging the newest Odoo release
+  PUSH_LATEST: "false"
   GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/odooplm
   # set the DOCKERHUB_NAMESPACE variable to publish to Docker Hub as well
   DOCKERHUB_NAMESPACE: ${{ vars.DOCKERHUB_NAMESPACE }}
