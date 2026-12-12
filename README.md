@@ -53,15 +53,16 @@ installed. The two Enterprise-only modules (`plm_pdf_workorder_enterprise`,
 `--build-arg KEEP_ENTERPRISE_MODULES=1` if you run Odoo Enterprise.
 
 > **OdooPLM 20.0 is released**: the migration from 19.0 is complete and every
-> module is installable. The `latest` tags still point to
-> [`19.0`](../../tree/19.0): use the `20.0` tags for Odoo 20.0.
+> module is installable. The `latest` tags now point to
+> 20.0. A database created with 19.0 does not run on 20.0 without being migrated:
+> if you stay on Odoo 19.0, use the [`19.0`](../../tree/19.0) tags.
 
 ### full vs slim
 
 | Variant | Tag | On disk | Difference |
 |---|---|---|---|
-| full | `20.0` | ~4.4 GB | includes the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) required by `plm_automated_convertion` — STEP → 3MF / STL / PNG batch conversion |
-| slim | `20.0-slim` | ~2.5 GB | every PLM module works except `plm_automated_convertion`, which refuses to install on the missing `cadquery` dependency — it is the only module importing those packages |
+| full | `20.0`, `latest` | ~4.4 GB | includes the CAD conversion stack (`cadquery`/OCP/vtk, `ezdxf`, `matplotlib`, `numpy-stl`, `to-3mf`) required by `plm_automated_convertion` — STEP → 3MF / STL / PNG batch conversion |
+| slim | `20.0-slim`, `latest-slim` | ~2.5 GB | every PLM module works except `plm_automated_convertion`, which refuses to install on the missing `cadquery` dependency — it is the only module importing those packages |
 
 ```bash
 # use the slim image
